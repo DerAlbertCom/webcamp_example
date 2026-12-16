@@ -15,7 +15,7 @@ namespace BadHomburgBlog.Controllers
         {
             ViewBag.Message = "Welcome to ASP.NET MVC!";
             using (var dbContext = new BlogDbContext()){
-                var model = dbContext.Blogs.First().MapFrom<Blog, BlogModel>();
+                var model = dbContext.Blogs.First().ToModel();
                 return View(model);
             }
         }

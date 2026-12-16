@@ -16,7 +16,7 @@ namespace BadHomburgBlog.Controllers
         public ActionResult Index()
         {
             using (var dbContext = new BlogDbContext()){
-                var model = dbContext.Blogs.MapFrom<Blog, BlogModel>();
+                var model = dbContext.Blogs.AsEnumerable().Select(b => b.ToModel()).ToList();
                 return View(model);
             }
         }
@@ -25,7 +25,7 @@ namespace BadHomburgBlog.Controllers
         {
             using (var dbContext = new BlogDbContext())
             {
-                var model = dbContext.Blogs.Where(b=>b.Id==id).Single().MapFrom<Blog, BlogModel>();
+                var model = dbContext.Blogs.Where(b=>b.Id==id).Single().ToModel();
                 return View(model);
             }
         }
@@ -34,7 +34,7 @@ namespace BadHomburgBlog.Controllers
         {
             using (var dbContext = new BlogDbContext())
             {
-                var model = dbContext.Blogs.Where(b => b.Id == id).Single().MapFrom<Blog, BlogModel>();
+                var model = dbContext.Blogs.Where(b => b.Id == id).Single().ToModel();
                 return View(model);
             }
         }
@@ -46,7 +46,7 @@ namespace BadHomburgBlog.Controllers
             {
                 using (var dbContext = new BlogDbContext()){
                     var entity = dbContext.Blogs.Single(bm => bm.Id == id);
-                    model.MapTo(entity);
+                    model.CopyTo(entity);
                     dbContext.SaveChanges();
                     return RedirectToAction("Index");
                 }
@@ -64,7 +64,7 @@ namespace BadHomburgBlog.Controllers
         {
             if (ModelState.IsValid){
                 using (var dbContext= new BlogDbContext()){
-                    var entity = model.MapFrom<BlogModel, Blog>();
+                    var entity = model.ToEntity();
                     dbContext.Blogs.Add(entity);
                     dbContext.SaveChanges();
                     return RedirectToAction("Index");
