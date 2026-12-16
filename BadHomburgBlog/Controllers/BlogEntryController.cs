@@ -21,7 +21,7 @@ namespace BadHomburgBlog.Controllers
                             where be.Title == title &&
                                   be.Date == blogDate
                             select be;
-                var model = query.Single().MapFrom<BlogEntry, BlogEntryModel>();
+                var model = query.Single().ToModel();
                 return View(model);
             }
         }
@@ -42,7 +42,7 @@ namespace BadHomburgBlog.Controllers
                     var blog = dbContext.Blogs.Single(b => b.Id == id);
                     var blogEntry = new BlogEntry();
                     blogEntry.Author = GetCurrentWebUser(dbContext);
-                    model.MapTo(blogEntry);
+                    model.CopyTo(blogEntry);
                     blog.BlogEntries.Add(blogEntry);
                     dbContext.SaveChanges();
                 }
@@ -60,7 +60,7 @@ namespace BadHomburgBlog.Controllers
         public ActionResult Edit(int id)
         {
             using (var dbContext = new BlogDbContext()){
-                var model = dbContext.BlogEntries.Single(be => be.Id == id).MapFrom<BlogEntry, BlogEntryModel>();
+                var model = dbContext.BlogEntries.Single(be => be.Id == id).ToModel();
                 return View(model);
             }
         }
@@ -73,7 +73,7 @@ namespace BadHomburgBlog.Controllers
             if (ModelState.IsValid){
                 using (var dbContext = new BlogDbContext()){
                     var blogEntry = dbContext.BlogEntries.Single(be => be.Id == id);
-                    model.MapTo(blogEntry);
+                    model.CopyTo(blogEntry);
                     dbContext.SaveChanges();
                 }
                 return RedirectToShow(model);
@@ -88,12 +88,12 @@ namespace BadHomburgBlog.Controllers
             using (var dbContext = new BlogDbContext()){
                 var blogEntry = dbContext.BlogEntries.Single(be => be.Id == id);
                 if (ModelState.IsValid){
-                    var newComment = model.MapFrom<CommentModel, Comment>();
+                    var newComment = model.ToEntity();
                     blogEntry.Comments.Add(newComment);
                     dbContext.SaveChanges();
-                    return RedirectToShow(blogEntry.MapFrom<BlogEntry, BlogEntryModel>());
+                    return RedirectToShow(blogEntry.ToModel());
                 }
-                return View("Show", blogEntry.MapFrom<BlogEntry, BlogEntryModel>());
+                return View("Show", blogEntry.ToModel());
             }
         }
 

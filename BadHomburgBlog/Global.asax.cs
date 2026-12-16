@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Web.Mvc;
 using System.Web.Routing;
-using AutoMapper;
 using BadHomburgBlog.Data;
 using BadHomburgBlog.DomainModels;
 using BadHomburgBlog.ViewModels;
@@ -59,20 +58,6 @@ namespace BadHomburgBlog
             RegisterRoutes(RouteTable.Routes);
 
             DatabaseSetup.Initialize();
-
-            CreateMappings();
-        }
-
-        private void CreateMappings()
-        {
-            Mapper.CreateMap<Blog, BlogModel>();
-            Mapper.CreateMap<BlogModel, Blog>();
-
-            Mapper.CreateMap<BlogEntry, BlogEntryModel>();
-            Mapper.CreateMap<BlogEntryModel, BlogEntry>();
-
-            Mapper.CreateMap<Comment, CommentModel>();
-            Mapper.CreateMap<CommentModel, Comment>();
         }
     }
 }
